@@ -1,10 +1,13 @@
+
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
   Search,
   Globe,
-  Settings,
   ChevronDown,
 } from "lucide-react";
 
@@ -27,6 +30,8 @@ const navigation = [
 ];
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <aside className="hidden md:flex w-64 min-h-screen flex-col border-r bg-white">
       <div className="flex h-16 items-center gap-2 border-b px-6">
@@ -44,15 +49,16 @@ export function AppSidebar() {
         </p>
 
         <nav className="space-y-1">
-          {navigation.map((item, index) => {
+          {navigation.map((item) => {
             const Icon = item.icon;
+            const isActive = pathname === item.href;
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  index === 0
+                  isActive
                     ? "bg-slate-100 text-slate-900"
                     : "text-muted-foreground hover:bg-slate-50 hover:text-slate-900"
                 }`}
