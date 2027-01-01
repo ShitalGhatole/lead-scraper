@@ -78,9 +78,9 @@ export async function POST(request: NextRequest) {
       })
     );
 
-    const companies = companiesWithContacts.map((result, index) => {
-      if (result.status === "fulfilled") {
-        return result.value;
+    const companies = companiesWithContacts.map((settledResult, index) => {
+      if (settledResult.status === "fulfilled") {
+        return settledResult.value;
       }
 
       return {
