@@ -1,6 +1,8 @@
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { DiscoverForm } from "@/components/Discover/DiscoverForm";
 
+export const dynamic = "force-dynamic";
+
 export default function DiscoverPage() {
   return (
     <div className="flex min-h-screen bg-slate-50">
